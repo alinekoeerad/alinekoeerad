@@ -1,72 +1,161 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 606" width="100%" height="100%" role="img" aria-label="Ali Nekoee Rad GitHub Terminal Profile">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 652" width="100%" height="100%" role="img" aria-label="Ali Nekoee Rad Terminal &amp; Telemetry Profile">
+  <defs>
+    <linearGradient id="areaGrad-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a7f37" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#1a7f37" stop-opacity="0.02" />
+    </linearGradient>
+    <clipPath id="typeClip-light">
+      <rect x="76" y="606" width="0" height="24" class="type-mask" />
+    </clipPath>
+  </defs>
+
   <style>
     .bg { fill: #ffffff; stroke: #d0d7de; stroke-width: 1; }
+    .card { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1; }
     .bar { stroke: #eaeef2; stroke-width: 1; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13.5px; }
+    .grid-line { stroke: #e6ebf1; stroke-width: 1; stroke-dasharray: 3 3; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13px; }
     .title { fill: #57606a; font-size: 12px; }
     .arrow { fill: #1a7f37; font-weight: bold; }
     .tilde { fill: #0969da; font-weight: bold; }
     .cmd { fill: #1f2328; }
-    .name { fill: #1f2328; font-size: 16px; font-weight: bold; }
+    .name { fill: #1f2328; font-size: 15.5px; font-weight: bold; }
     .muted { fill: #57606a; }
     .text { fill: #24292f; }
     .dir { fill: #0969da; }
     .green { fill: #1a7f37; font-weight: bold; }
-    .cursor { fill: #1a7f37; animation: blink 1s step-end infinite; }
+    .warn { fill: #9a6700; font-weight: bold; }
+    .badge { font-size: 11.5px; }
+    .panel-title { fill: #1f2328; font-size: 12px; font-weight: bold; }
+    .axis { fill: #57606a; font-size: 10.5px; }
+    .kpi-label { fill: #57606a; font-size: 10.5px; font-weight: bold; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 19px; font-weight: bold; }
+    .kpi-val-sm { font-size: 15.5px; font-weight: bold; }
+    .kpi-sub { fill: #57606a; font-size: 11px; }
+    .chart-line { fill: none; stroke: #1a7f37; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .live-dot { fill: #1a7f37; animation: pulse 2s ease-in-out infinite; }
+    .type-mask { animation: typing 7s steps(20, end) infinite; }
+    .type-cursor { fill: #1a7f37; animation: cursorMove 7s steps(20, end) infinite, blink 0.9s step-end infinite; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @keyframes typing {
+      0%, 8% { width: 0px; }
+      38%, 82% { width: 162px; }
+      94%, 100% { width: 0px; }
+    }
+    @keyframes cursorMove {
+      0%, 8% { transform: translateX(0px); }
+      38%, 82% { transform: translateX(162px); }
+      94%, 100% { transform: translateX(0px); }
+    }
     @keyframes blink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0; }
     }
   </style>
 
-  <rect x="0.5" y="0.5" width="819" height="605" rx="12" class="bg" />
-  <line x1="1" y1="38" x2="819" y2="38" class="bar" />
+  <!-- Window Frame -->
+  <rect x="0.5" y="0.5" width="819" height="651" rx="12" class="bg" />
+  <line x1="1" y1="36" x2="819" y2="36" class="bar" />
 
-  <circle cx="22" cy="19" r="5.5" fill="#ff5f56" />
-  <circle cx="42" cy="19" r="5.5" fill="#ffbd2e" />
-  <circle cx="62" cy="19" r="5.5" fill="#27c93f" />
-  <text x="410" y="23" text-anchor="middle" class="mono title">ali@github: ~ — zsh</text>
+  <circle cx="22" cy="18" r="5.5" fill="#ff5f56" />
+  <circle cx="42" cy="18" r="5.5" fill="#ffbd2e" />
+  <circle cx="62" cy="18" r="5.5" fill="#27c93f" />
+  <text x="410" y="22" text-anchor="middle" class="mono title">ali@github: ~ — tmux (zsh · grafana-tui)</text>
 
-  <text x="28" y="72" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">whoami</tspan></text>
-  <text x="28" y="98" class="mono name">Ali Nekoee Rad</text>
-  <text x="28" y="118" class="mono muted">AI &amp; Full-Stack Software Engineer · M.Sc. @ Kharazmi University</text>
+  <!-- Top ZSH Pane -->
+  <text x="28" y="66" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">whoami</tspan></text>
+  <text x="28" y="90" class="mono name">Ali Nekoee Rad</text>
+  <text x="28" y="109" class="mono muted">AI &amp; Full-Stack Software Engineer · M.Sc. @ Kharazmi University</text>
 
-  <text x="28" y="150" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat about.txt</tspan></text>
-  <text x="28" y="172" class="mono text">Building resilient backend infrastructure and agentic AI systems.</text>
-  <text x="28" y="192" class="mono text">From bilingual multimodal RAG pipelines and self-hosted hubs to autonomous robots.</text>
+  <text x="28" y="139" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat about.txt</tspan></text>
+  <text x="28" y="160" class="mono text">Building resilient backend infrastructure and agentic AI systems.</text>
+  <text x="28" y="179" class="mono text">From bilingual multimodal RAG pipelines and self-hosted hubs to autonomous robots.</text>
 
-  <text x="28" y="224" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls langs/</tspan></text>
-  <text x="28" y="246" class="mono dir">python/</text>
-  <text x="155" y="246" class="mono dir">go/</text>
-  <text x="282" y="246" class="mono dir">typescript/</text>
-  <text x="409" y="246" class="mono dir">csharp/</text>
-  <text x="536" y="246" class="mono dir">cpp/</text>
-  <text x="663" y="246" class="mono dir">sql/</text>
+  <text x="28" y="210" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls langs/</tspan></text>
+  <text x="28" y="232" class="mono dir">python/</text>
+  <text x="155" y="232" class="mono dir">go/</text>
+  <text x="282" y="232" class="mono dir">typescript/</text>
+  <text x="409" y="232" class="mono dir">csharp/</text>
+  <text x="536" y="232" class="mono dir">cpp/</text>
+  <text x="663" y="232" class="mono dir">sql/</text>
 
-  <text x="28" y="278" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls stack/</tspan></text>
-  <text x="28" y="300" class="mono dir">fastapi/</text>
-  <text x="175" y="300" class="mono dir">nextjs/</text>
-  <text x="322" y="300" class="mono dir">qdrant/</text>
-  <text x="469" y="300" class="mono dir">langchain/</text>
-  <text x="616" y="300" class="mono dir">docker/</text>
+  <text x="28" y="263" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls stack/</tspan></text>
+  <text x="28" y="284" class="mono dir">fastapi/</text>
+  <text x="175" y="284" class="mono dir">nextjs/</text>
+  <text x="322" y="284" class="mono dir">qdrant/</text>
+  <text x="469" y="284" class="mono dir">langchain/</text>
+  <text x="616" y="284" class="mono dir">docker/</text>
 
-  <text x="28" y="320" class="mono dir">postgresql/</text>
-  <text x="175" y="320" class="mono dir">redis/</text>
-  <text x="322" y="320" class="mono dir">traefik/</text>
-  <text x="469" y="320" class="mono dir">opencv/</text>
-  <text x="616" y="320" class="mono dir">prometheus/</text>
+  <text x="28" y="303" class="mono dir">postgresql/</text>
+  <text x="175" y="303" class="mono dir">redis/</text>
+  <text x="322" y="303" class="mono dir">traefik/</text>
+  <text x="469" y="303" class="mono dir">opencv/</text>
+  <text x="616" y="303" class="mono dir">prometheus/</text>
 
-  <text x="28" y="352" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat .focus</tspan></text>
-  <text x="28" y="374" class="mono text">llm applications · multimodal rag · agentic ai · backend &amp; infra</text>
+  <text x="28" y="334" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat .focus</tspan></text>
+  <text x="28" y="355" class="mono text">llm applications · multimodal rag · agentic ai · backend &amp; infra</text>
 
-  <text x="28" y="406" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">systemctl status github</tspan></text>
-  <text x="28" y="428" class="mono"><tspan class="green">●</tspan> <tspan class="cmd" font-weight="bold">github.service</tspan> <tspan class="muted">— live coding &amp; commit activity</tspan></text>
-  <text x="48" y="448" class="mono muted">Loaded: loaded (/etc/ali/github.service; enabled)</text>
-  <text x="48" y="468" class="mono"><tspan class="muted">Active:</tspan> <tspan class="green">active (running)</tspan> <tspan class="muted">· alinr2002.ir · syncing via GitHub Actions</tspan></text>
-  <text x="48" y="488" class="mono muted">Latest: alinekoeerad</text>
+  <!-- tmux Telemetry Divider -->
+  <line x1="24" y1="386" x2="796" y2="386" class="bar" />
+  <rect x="24" y="376" width="236" height="20" class="bg" />
+  <text x="28" y="390" class="mono badge muted">telemetry · prometheus/github</text>
+  <rect x="598" y="376" width="198" height="20" class="bg" />
+  <circle cx="608" cy="386" r="3.5" class="live-dot" />
+  <text x="618" y="390" class="mono badge"><tspan class="green">LIVE</tspan> <tspan class="muted">· synced 2026-12-25</tspan></text>
 
-  <text x="28" y="520" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">uptime</tspan></text>
-  <text x="28" y="542" class="mono text">Tehran, Iran · alinr2002.ir · synced 2026-12-25</text>
+  <!-- Grafana-inspired Time-Series Panel (Left) -->
+  <rect x="24" y="406" width="418" height="184" rx="8" class="card" />
+  <text x="40" y="428" class="mono panel-title">Commit Activity (30d)</text>
+  <text x="426" y="428" text-anchor="end" class="mono axis">max 8/d · avg 3.8/d</text>
 
-  <text x="28" y="574" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ssh ali@alinr2002.ir </tspan><tspan class="cursor">█</tspan></text>
+  <line x1="54" y1="448" x2="422" y2="448" class="grid-line" />
+  <line x1="54" y1="501" x2="422" y2="501" class="grid-line" />
+  <line x1="54" y1="554" x2="422" y2="554" class="grid-line" />
+
+  <text x="48" y="452" text-anchor="end" class="mono axis">8</text>
+  <text x="48" y="505" text-anchor="end" class="mono axis">4</text>
+  <text x="48" y="558" text-anchor="end" class="mono axis">0</text>
+
+  <path d="M 54.0 540.8 Q 66.7 527.5 73.1 534.1 Q 79.4 540.8 85.8 520.9 Q 92.1 501.0 98.4 507.6 Q 104.8 514.2 111.1 520.9 Q 117.4 527.5 123.8 507.6 Q 130.1 487.8 136.4 494.4 Q 142.8 501.0 149.2 514.2 Q 155.5 527.5 161.8 534.1 Q 168.2 540.8 174.6 527.5 Q 180.9 514.2 187.2 494.4 Q 193.6 474.5 199.9 487.8 Q 206.3 501.0 212.7 494.4 Q 219.0 487.8 225.3 501.0 Q 231.7 514.2 238.0 520.9 Q 244.3 527.5 250.7 514.2 Q 257.0 501.0 263.4 481.1 Q 269.7 461.2 276.0 474.5 Q 282.4 487.8 288.8 501.0 Q 295.1 514.2 301.5 520.9 Q 307.8 527.5 314.1 514.2 Q 320.5 501.0 326.9 487.8 Q 333.2 474.5 339.5 481.1 Q 345.9 487.8 352.2 501.0 Q 358.6 514.2 364.9 507.6 Q 371.2 501.0 377.5 474.5 Q 383.9 448.0 390.2 467.9 Q 396.6 487.8 403.0 494.4 Q 409.3 501.0 415.6 487.8 T 422.0 474.5 L 422.0 554 L 54.0 554 Z" fill="url(#areaGrad-light)" />
+  <path d="M 54.0 540.8 Q 66.7 527.5 73.1 534.1 Q 79.4 540.8 85.8 520.9 Q 92.1 501.0 98.4 507.6 Q 104.8 514.2 111.1 520.9 Q 117.4 527.5 123.8 507.6 Q 130.1 487.8 136.4 494.4 Q 142.8 501.0 149.2 514.2 Q 155.5 527.5 161.8 534.1 Q 168.2 540.8 174.6 527.5 Q 180.9 514.2 187.2 494.4 Q 193.6 474.5 199.9 487.8 Q 206.3 501.0 212.7 494.4 Q 219.0 487.8 225.3 501.0 Q 231.7 514.2 238.0 520.9 Q 244.3 527.5 250.7 514.2 Q 257.0 501.0 263.4 481.1 Q 269.7 461.2 276.0 474.5 Q 282.4 487.8 288.8 501.0 Q 295.1 514.2 301.5 520.9 Q 307.8 527.5 314.1 514.2 Q 320.5 501.0 326.9 487.8 Q 333.2 474.5 339.5 481.1 Q 345.9 487.8 352.2 501.0 Q 358.6 514.2 364.9 507.6 Q 371.2 501.0 377.5 474.5 Q 383.9 448.0 390.2 467.9 Q 396.6 487.8 403.0 494.4 Q 409.3 501.0 415.6 487.8 T 422.0 474.5" class="chart-line" />
+  <circle cx="422.0" cy="474.5" r="3.5" fill="#1a7f37" />
+
+  <text x="54" y="576" class="mono axis">30d ago</text>
+  <text x="238" y="576" text-anchor="middle" class="mono axis">15d ago</text>
+  <text x="422" y="576" text-anchor="end" class="mono axis">today</text>
+
+  <!-- Grafana-inspired 2x2 Stat Panels (Right) -->
+  <!-- Card 1: Commits -->
+  <rect x="454" y="406" width="165" height="86" rx="8" class="card" />
+  <text x="468" y="426" class="mono kpi-label">COMMITS (1Y)</text>
+  <text x="468" y="456" class="mono cmd kpi-val">syncing</text>
+  <text x="468" y="478" class="mono kpi-sub">via GitHub Actions</text>
+
+  <!-- Card 2: Streak -->
+  <rect x="631" y="406" width="165" height="86" rx="8" class="card" />
+  <text x="645" y="426" class="mono kpi-label">CODING STREAK</text>
+  <text x="645" y="456" class="mono green kpi-val">—</text>
+  <text x="645" y="478" class="mono kpi-sub">awaiting sync</text>
+
+  <!-- Card 3: Peak Coding Window -->
+  <rect x="454" y="504" width="165" height="86" rx="8" class="card" />
+  <text x="468" y="524" class="mono kpi-label">PEAK (IRST)</text>
+  <text x="468" y="553" class="mono dir kpi-val-sm">22:00–02:00</text>
+  <text x="468" y="576" class="mono kpi-sub">Night Owl</text>
+
+  <!-- Card 4: Live Hub Status -->
+  <rect x="631" y="504" width="165" height="86" rx="8" class="card" />
+  <text x="645" y="524" class="mono kpi-label">HUB · ALINR2002.IR</text>
+  <text x="645" y="553" class="mono warn kpi-val-sm">● HTTP 403</text>
+  <text x="645" y="576" class="mono kpi-sub">4ms · alinekoeerad</text>
+
+  <!-- Bottom Typing Prompt -->
+  <text x="28" y="624" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan></text>
+  <g clip-path="url(#typeClip-light)">
+    <text x="76" y="624" class="mono cmd">ssh ali@alinr2002.ir</text>
+  </g>
+  <rect x="76" y="611" width="8" height="16" class="type-cursor" />
 </svg>
