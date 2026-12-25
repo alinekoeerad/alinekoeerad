@@ -74,6 +74,7 @@
   <text x="28" y="160" class="mono text">Building resilient backend infrastructure and agentic AI systems.</text>
   <text x="28" y="179" class="mono text">From bilingual multimodal RAG pipelines and self-hosted hubs to autonomous robots.</text>
 
+<<<<<<< HEAD
   <text x="28" y="210" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls langs/</tspan></text>
   <text x="28" y="232" class="mono dir">python/</text>
   <text x="155" y="232" class="mono dir">go/</text>
@@ -81,6 +82,15 @@
   <text x="409" y="232" class="mono dir">csharp/</text>
   <text x="536" y="232" class="mono dir">cpp/</text>
   <text x="663" y="232" class="mono dir">sql/</text>
+=======
+  <text x="28" y="224" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls langs/</tspan></text>
+  <text x="28" y="246" class="mono dir">typescript/</text>
+  <text x="155" y="246" class="mono dir">python/</text>
+  <text x="282" y="246" class="mono dir">javascript/</text>
+  <text x="409" y="246" class="mono dir">go/</text>
+  <text x="536" y="246" class="mono dir">php/</text>
+  <text x="663" y="246" class="mono dir">c/</text>
+>>>>>>> 5329dd7d348723552aa89fbcb1ceb46859af3558
 
   <text x="28" y="263" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls stack/</tspan></text>
   <text x="28" y="284" class="mono dir">fastapi/</text>
@@ -98,6 +108,7 @@
   <text x="28" y="334" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat .focus</tspan></text>
   <text x="28" y="355" class="mono text">llm applications · multimodal rag · agentic ai · backend &amp; infra</text>
 
+<<<<<<< HEAD
   <!-- tmux Telemetry Divider -->
   <line x1="24" y1="386" x2="796" y2="386" class="bar" />
   <rect x="24" y="376" width="236" height="20" class="bg" />
@@ -105,6 +116,13 @@
   <rect x="598" y="376" width="198" height="20" class="bg" />
   <circle cx="608" cy="386" r="3.5" class="live-dot" />
   <text x="618" y="390" class="mono badge"><tspan class="green">LIVE</tspan> <tspan class="muted">· synced 2026-12-25</tspan></text>
+=======
+  <text x="28" y="406" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">systemctl status github</tspan></text>
+  <text x="28" y="428" class="mono"><tspan class="green">●</tspan> <tspan class="cmd" font-weight="bold">github.service</tspan> <tspan class="muted">— live coding &amp; commit activity</tspan></text>
+  <text x="48" y="448" class="mono muted">Loaded: loaded (/etc/ali/github.service; enabled)</text>
+  <text x="48" y="468" class="mono"><tspan class="muted">Active:</tspan> <tspan class="green">active (running)</tspan> <tspan class="muted">· 506 commits · 9 repos · 3 stars</tspan></text>
+  <text x="48" y="488" class="mono muted">Latest: my-workout-app · pushed 2026-12-25</text>
+>>>>>>> 5329dd7d348723552aa89fbcb1ceb46859af3558
 
   <!-- Grafana-inspired Time-Series Panel (Left) -->
   <rect x="24" y="406" width="418" height="184" rx="8" class="card" />
