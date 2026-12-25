@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 606" width="100%" height="100%" role="img" aria-label="Ali Nekoee Rad GitHub Terminal Profile">
+  <style>
+    .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1; }
+    .bar { stroke: #21262d; stroke-width: 1; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13.5px; }
+    .title { fill: #8b949e; font-size: 12px; }
+    .arrow { fill: #3fb950; font-weight: bold; }
+    .tilde { fill: #58a6ff; font-weight: bold; }
+    .cmd { fill: #e6edf3; }
+    .name { fill: #ffffff; font-size: 16px; font-weight: bold; }
+    .muted { fill: #8b949e; }
+    .text { fill: #c9d1d9; }
+    .dir { fill: #58a6ff; }
+    .green { fill: #3fb950; font-weight: bold; }
+    .cursor { fill: #3fb950; animation: blink 1s step-end infinite; }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="819" height="605" rx="12" class="bg" />
+  <line x1="1" y1="38" x2="819" y2="38" class="bar" />
+
+  <circle cx="22" cy="19" r="5.5" fill="#ff5f56" />
+  <circle cx="42" cy="19" r="5.5" fill="#ffbd2e" />
+  <circle cx="62" cy="19" r="5.5" fill="#27c93f" />
+  <text x="410" y="23" text-anchor="middle" class="mono title">ali@github: ~ — zsh</text>
+
+  <text x="28" y="72" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">whoami</tspan></text>
+  <text x="28" y="98" class="mono name">Ali Nekoee Rad</text>
+  <text x="28" y="118" class="mono muted">AI &amp; Full-Stack Software Engineer · M.Sc. @ Kharazmi University</text>
+
+  <text x="28" y="150" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat about.txt</tspan></text>
+  <text x="28" y="172" class="mono text">Building resilient backend infrastructure and agentic AI systems.</text>
+  <text x="28" y="192" class="mono text">From bilingual multimodal RAG pipelines and self-hosted hubs to autonomous robots.</text>
+
+  <text x="28" y="224" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls langs/</tspan></text>
+  <text x="28" y="246" class="mono dir">python/</text>
+  <text x="155" y="246" class="mono dir">go/</text>
+  <text x="282" y="246" class="mono dir">typescript/</text>
+  <text x="409" y="246" class="mono dir">csharp/</text>
+  <text x="536" y="246" class="mono dir">cpp/</text>
+  <text x="663" y="246" class="mono dir">sql/</text>
+
+  <text x="28" y="278" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls stack/</tspan></text>
+  <text x="28" y="300" class="mono dir">fastapi/</text>
+  <text x="175" y="300" class="mono dir">nextjs/</text>
+  <text x="322" y="300" class="mono dir">qdrant/</text>
+  <text x="469" y="300" class="mono dir">langchain/</text>
+  <text x="616" y="300" class="mono dir">docker/</text>
+
+  <text x="28" y="320" class="mono dir">postgresql/</text>
+  <text x="175" y="320" class="mono dir">redis/</text>
+  <text x="322" y="320" class="mono dir">traefik/</text>
+  <text x="469" y="320" class="mono dir">opencv/</text>
+  <text x="616" y="320" class="mono dir">prometheus/</text>
+
+  <text x="28" y="352" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat .focus</tspan></text>
+  <text x="28" y="374" class="mono text">llm applications · multimodal rag · agentic ai · backend &amp; infra</text>
+
+  <text x="28" y="406" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">systemctl status github</tspan></text>
+  <text x="28" y="428" class="mono"><tspan class="green">●</tspan> <tspan class="cmd" font-weight="bold">github.service</tspan> <tspan class="muted">— live coding &amp; commit activity</tspan></text>
+  <text x="48" y="448" class="mono muted">Loaded: loaded (/etc/ali/github.service; enabled)</text>
+  <text x="48" y="468" class="mono"><tspan class="muted">Active:</tspan> <tspan class="green">active (running)</tspan> <tspan class="muted">· alinr2002.ir · syncing via GitHub Actions</tspan></text>
+  <text x="48" y="488" class="mono muted">Latest: alinekoeerad</text>
+
+  <text x="28" y="520" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">uptime</tspan></text>
+  <text x="28" y="542" class="mono text">Tehran, Iran · alinr2002.ir · synced 2026-12-25</text>
+
+  <text x="28" y="574" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ssh ali@alinr2002.ir </tspan><tspan class="cursor">█</tspan></text>
+</svg>
