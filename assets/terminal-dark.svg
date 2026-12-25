@@ -74,23 +74,13 @@
   <text x="28" y="160" class="mono text">Building resilient backend infrastructure and agentic AI systems.</text>
   <text x="28" y="179" class="mono text">From bilingual multimodal RAG pipelines and self-hosted hubs to autonomous robots.</text>
 
-<<<<<<< HEAD
   <text x="28" y="210" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls langs/</tspan></text>
-  <text x="28" y="232" class="mono dir">python/</text>
-  <text x="155" y="232" class="mono dir">go/</text>
-  <text x="282" y="232" class="mono dir">typescript/</text>
-  <text x="409" y="232" class="mono dir">csharp/</text>
-  <text x="536" y="232" class="mono dir">cpp/</text>
-  <text x="663" y="232" class="mono dir">sql/</text>
-=======
-  <text x="28" y="224" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls langs/</tspan></text>
-  <text x="28" y="246" class="mono dir">typescript/</text>
-  <text x="155" y="246" class="mono dir">python/</text>
-  <text x="282" y="246" class="mono dir">javascript/</text>
-  <text x="409" y="246" class="mono dir">go/</text>
-  <text x="536" y="246" class="mono dir">php/</text>
-  <text x="663" y="246" class="mono dir">c/</text>
->>>>>>> 5329dd7d348723552aa89fbcb1ceb46859af3558
+  <text x="28" y="232" class="mono dir">typescript/</text>
+  <text x="155" y="232" class="mono dir">python/</text>
+  <text x="282" y="232" class="mono dir">javascript/</text>
+  <text x="409" y="232" class="mono dir">go/</text>
+  <text x="536" y="232" class="mono dir">php/</text>
+  <text x="663" y="232" class="mono dir">c/</text>
 
   <text x="28" y="263" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls stack/</tspan></text>
   <text x="28" y="284" class="mono dir">fastapi/</text>
@@ -108,7 +98,6 @@
   <text x="28" y="334" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat .focus</tspan></text>
   <text x="28" y="355" class="mono text">llm applications · multimodal rag · agentic ai · backend &amp; infra</text>
 
-<<<<<<< HEAD
   <!-- tmux Telemetry Divider -->
   <line x1="24" y1="386" x2="796" y2="386" class="bar" />
   <rect x="24" y="376" width="236" height="20" class="bg" />
@@ -116,30 +105,23 @@
   <rect x="598" y="376" width="198" height="20" class="bg" />
   <circle cx="608" cy="386" r="3.5" class="live-dot" />
   <text x="618" y="390" class="mono badge"><tspan class="green">LIVE</tspan> <tspan class="muted">· synced 2026-12-25</tspan></text>
-=======
-  <text x="28" y="406" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">systemctl status github</tspan></text>
-  <text x="28" y="428" class="mono"><tspan class="green">●</tspan> <tspan class="cmd" font-weight="bold">github.service</tspan> <tspan class="muted">— live coding &amp; commit activity</tspan></text>
-  <text x="48" y="448" class="mono muted">Loaded: loaded (/etc/ali/github.service; enabled)</text>
-  <text x="48" y="468" class="mono"><tspan class="muted">Active:</tspan> <tspan class="green">active (running)</tspan> <tspan class="muted">· 506 commits · 9 repos · 3 stars</tspan></text>
-  <text x="48" y="488" class="mono muted">Latest: my-workout-app · pushed 2026-12-25</text>
->>>>>>> 5329dd7d348723552aa89fbcb1ceb46859af3558
 
   <!-- Grafana-inspired Time-Series Panel (Left) -->
   <rect x="24" y="406" width="418" height="184" rx="8" class="card" />
   <text x="40" y="428" class="mono panel-title">Commit Activity (30d)</text>
-  <text x="426" y="428" text-anchor="end" class="mono axis">max 8/d · avg 3.8/d</text>
+  <text x="426" y="428" text-anchor="end" class="mono axis">max 33/d · avg 7.2/d</text>
 
   <line x1="54" y1="448" x2="422" y2="448" class="grid-line" />
   <line x1="54" y1="501" x2="422" y2="501" class="grid-line" />
   <line x1="54" y1="554" x2="422" y2="554" class="grid-line" />
 
-  <text x="48" y="452" text-anchor="end" class="mono axis">8</text>
-  <text x="48" y="505" text-anchor="end" class="mono axis">4</text>
+  <text x="48" y="452" text-anchor="end" class="mono axis">33</text>
+  <text x="48" y="505" text-anchor="end" class="mono axis">16</text>
   <text x="48" y="558" text-anchor="end" class="mono axis">0</text>
 
-  <path d="M 54.0 540.8 Q 66.7 527.5 73.1 534.1 Q 79.4 540.8 85.8 520.9 Q 92.1 501.0 98.4 507.6 Q 104.8 514.2 111.1 520.9 Q 117.4 527.5 123.8 507.6 Q 130.1 487.8 136.4 494.4 Q 142.8 501.0 149.2 514.2 Q 155.5 527.5 161.8 534.1 Q 168.2 540.8 174.6 527.5 Q 180.9 514.2 187.2 494.4 Q 193.6 474.5 199.9 487.8 Q 206.3 501.0 212.7 494.4 Q 219.0 487.8 225.3 501.0 Q 231.7 514.2 238.0 520.9 Q 244.3 527.5 250.7 514.2 Q 257.0 501.0 263.4 481.1 Q 269.7 461.2 276.0 474.5 Q 282.4 487.8 288.8 501.0 Q 295.1 514.2 301.5 520.9 Q 307.8 527.5 314.1 514.2 Q 320.5 501.0 326.9 487.8 Q 333.2 474.5 339.5 481.1 Q 345.9 487.8 352.2 501.0 Q 358.6 514.2 364.9 507.6 Q 371.2 501.0 377.5 474.5 Q 383.9 448.0 390.2 467.9 Q 396.6 487.8 403.0 494.4 Q 409.3 501.0 415.6 487.8 T 422.0 474.5 L 422.0 554 L 54.0 554 Z" fill="url(#areaGrad-dark)" />
-  <path d="M 54.0 540.8 Q 66.7 527.5 73.1 534.1 Q 79.4 540.8 85.8 520.9 Q 92.1 501.0 98.4 507.6 Q 104.8 514.2 111.1 520.9 Q 117.4 527.5 123.8 507.6 Q 130.1 487.8 136.4 494.4 Q 142.8 501.0 149.2 514.2 Q 155.5 527.5 161.8 534.1 Q 168.2 540.8 174.6 527.5 Q 180.9 514.2 187.2 494.4 Q 193.6 474.5 199.9 487.8 Q 206.3 501.0 212.7 494.4 Q 219.0 487.8 225.3 501.0 Q 231.7 514.2 238.0 520.9 Q 244.3 527.5 250.7 514.2 Q 257.0 501.0 263.4 481.1 Q 269.7 461.2 276.0 474.5 Q 282.4 487.8 288.8 501.0 Q 295.1 514.2 301.5 520.9 Q 307.8 527.5 314.1 514.2 Q 320.5 501.0 326.9 487.8 Q 333.2 474.5 339.5 481.1 Q 345.9 487.8 352.2 501.0 Q 358.6 514.2 364.9 507.6 Q 371.2 501.0 377.5 474.5 Q 383.9 448.0 390.2 467.9 Q 396.6 487.8 403.0 494.4 Q 409.3 501.0 415.6 487.8 T 422.0 474.5" class="chart-line" />
-  <circle cx="422.0" cy="474.5" r="3.5" fill="#3fb950" />
+  <path d="M 54.0 550.8 Q 66.7 489.8 73.1 515.5 Q 79.4 541.2 85.8 525.1 Q 92.1 509.0 98.4 531.5 Q 104.8 554.0 111.1 554.0 Q 117.4 554.0 123.8 549.2 Q 130.1 544.4 136.4 547.6 Q 142.8 550.8 149.2 549.2 Q 155.5 547.6 161.8 550.8 Q 168.2 554.0 174.6 554.0 Q 180.9 554.0 187.2 505.8 Q 193.6 457.6 199.9 496.2 Q 206.3 534.7 212.7 544.4 Q 219.0 554.0 225.3 501.0 Q 231.7 448.0 238.0 483.4 Q 244.3 518.7 250.7 533.2 Q 257.0 547.6 263.4 550.8 Q 269.7 554.0 276.0 547.6 Q 282.4 541.2 288.8 546.0 Q 295.1 550.8 301.5 550.8 Q 307.8 550.8 314.1 526.7 Q 320.5 502.6 326.9 488.1 Q 333.2 473.7 339.5 494.6 Q 345.9 515.5 352.2 520.3 Q 358.6 525.1 364.9 538.0 Q 371.2 550.8 377.5 552.4 Q 383.9 554.0 390.2 550.8 Q 396.6 547.6 403.0 534.8 Q 409.3 521.9 415.6 525.1 T 422.0 528.3 L 422.0 554 L 54.0 554 Z" fill="url(#areaGrad-dark)" />
+  <path d="M 54.0 550.8 Q 66.7 489.8 73.1 515.5 Q 79.4 541.2 85.8 525.1 Q 92.1 509.0 98.4 531.5 Q 104.8 554.0 111.1 554.0 Q 117.4 554.0 123.8 549.2 Q 130.1 544.4 136.4 547.6 Q 142.8 550.8 149.2 549.2 Q 155.5 547.6 161.8 550.8 Q 168.2 554.0 174.6 554.0 Q 180.9 554.0 187.2 505.8 Q 193.6 457.6 199.9 496.2 Q 206.3 534.7 212.7 544.4 Q 219.0 554.0 225.3 501.0 Q 231.7 448.0 238.0 483.4 Q 244.3 518.7 250.7 533.2 Q 257.0 547.6 263.4 550.8 Q 269.7 554.0 276.0 547.6 Q 282.4 541.2 288.8 546.0 Q 295.1 550.8 301.5 550.8 Q 307.8 550.8 314.1 526.7 Q 320.5 502.6 326.9 488.1 Q 333.2 473.7 339.5 494.6 Q 345.9 515.5 352.2 520.3 Q 358.6 525.1 364.9 538.0 Q 371.2 550.8 377.5 552.4 Q 383.9 554.0 390.2 550.8 Q 396.6 547.6 403.0 534.8 Q 409.3 521.9 415.6 525.1 T 422.0 528.3" class="chart-line" />
+  <circle cx="422.0" cy="528.3" r="3.5" fill="#3fb950" />
 
   <text x="54" y="576" class="mono axis">30d ago</text>
   <text x="238" y="576" text-anchor="middle" class="mono axis">15d ago</text>
@@ -149,26 +131,26 @@
   <!-- Card 1: Commits -->
   <rect x="454" y="406" width="165" height="86" rx="8" class="card" />
   <text x="468" y="426" class="mono kpi-label">COMMITS (1Y)</text>
-  <text x="468" y="456" class="mono cmd kpi-val">syncing</text>
-  <text x="468" y="478" class="mono kpi-sub">via GitHub Actions</text>
+  <text x="468" y="456" class="mono cmd kpi-val">508</text>
+  <text x="468" y="478" class="mono kpi-sub">9 repos · 3★</text>
 
   <!-- Card 2: Streak -->
   <rect x="631" y="406" width="165" height="86" rx="8" class="card" />
   <text x="645" y="426" class="mono kpi-label">CODING STREAK</text>
-  <text x="645" y="456" class="mono green kpi-val">—</text>
-  <text x="645" y="478" class="mono kpi-sub">awaiting sync</text>
+  <text x="645" y="456" class="mono green kpi-val">3d</text>
+  <text x="645" y="478" class="mono kpi-sub">best: 8d</text>
 
   <!-- Card 3: Peak Coding Window -->
   <rect x="454" y="504" width="165" height="86" rx="8" class="card" />
   <text x="468" y="524" class="mono kpi-label">PEAK (IRST)</text>
-  <text x="468" y="553" class="mono dir kpi-val-sm">22:00–02:00</text>
-  <text x="468" y="576" class="mono kpi-sub">Night Owl</text>
+  <text x="468" y="553" class="mono dir kpi-val-sm">17:00–21:00</text>
+  <text x="468" y="576" class="mono kpi-sub">Afternoon</text>
 
   <!-- Card 4: Live Hub Status -->
   <rect x="631" y="504" width="165" height="86" rx="8" class="card" />
   <text x="645" y="524" class="mono kpi-label">HUB · ALINR2002.IR</text>
-  <text x="645" y="553" class="mono warn kpi-val-sm">● HTTP 403</text>
-  <text x="645" y="576" class="mono kpi-sub">4ms · alinekoeerad</text>
+  <text x="645" y="553" class="mono warn kpi-val-sm">● STANDBY</text>
+  <text x="645" y="576" class="mono kpi-sub">— · my-workout-app</text>
 
   <!-- Bottom Typing Prompt -->
   <text x="28" y="624" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan></text>
