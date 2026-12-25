@@ -7,8 +7,8 @@
     <clipPath id="typeClip">
       <rect x="68" y="606" width="0" height="26">
         <animate attributeName="width"
-                 values="0;163;163;0;0"
-                 keyTimes="0;0.34;0.82;0.90;1"
+                 values="0;0;8.15;16.3;24.45;32.6;40.75;48.9;57.05;65.2;73.35;81.5;89.65;97.8;105.95;114.1;122.25;130.4;138.55;146.7;154.85;163;163;0;0"
+                 keyTimes="0;0.04;0.06;0.08;0.1;0.12;0.14;0.16;0.18;0.2;0.22;0.24;0.26;0.28;0.3;0.32;0.34;0.36;0.38;0.4;0.42;0.44;0.86;0.94;1"
                  calcMode="discrete"
                  dur="7.5s"
                  repeatCount="indefinite" />
@@ -41,7 +41,7 @@
     .pulse { fill: #1a7f37; animation: pulseDot 2.2s ease-in-out infinite; }
     .cursor {
       fill: #1a7f37;
-      animation: blink 1s step-end infinite, typeCursor 7.5s steps(20, end) infinite;
+      animation: blink 1s step-end infinite;
     }
     @keyframes blink {
       0%, 100% { opacity: 1; }
@@ -50,13 +50,6 @@
     @keyframes pulseDot {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.35; }
-    }
-    @keyframes typeCursor {
-      0% { transform: translateX(0px); }
-      34% { transform: translateX(163px); }
-      82% { transform: translateX(163px); }
-      90% { transform: translateX(0px); }
-      100% { transform: translateX(0px); }
     }
   </style>
 
@@ -79,12 +72,12 @@
   <text x="28" y="190" class="mono text">From bilingual multimodal RAG pipelines and self-hosted hubs to autonomous robots.</text>
 
   <text x="28" y="222" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls langs/</tspan></text>
-  <text x="28" y="244" class="mono dir">typescript/</text>
-  <text x="155" y="244" class="mono dir">python/</text>
-  <text x="282" y="244" class="mono dir">javascript/</text>
-  <text x="409" y="244" class="mono dir">go/</text>
-  <text x="536" y="244" class="mono dir">php/</text>
-  <text x="663" y="244" class="mono dir">c/</text>
+  <text x="28" y="244" class="mono dir">python/</text>
+  <text x="155" y="244" class="mono dir">go/</text>
+  <text x="282" y="244" class="mono dir">typescript/</text>
+  <text x="409" y="244" class="mono dir">csharp/</text>
+  <text x="536" y="244" class="mono dir">cpp/</text>
+  <text x="663" y="244" class="mono dir">sql/</text>
 
   <text x="28" y="276" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls stack/</tspan></text>
   <text x="28" y="298" class="mono dir">fastapi/</text>
@@ -114,38 +107,38 @@
   <!-- Left Panel: 30d Time-Series -->
   <rect x="28" y="416" width="412" height="168" rx="8" class="card" />
   <text x="44" y="438" class="mono kpi-label">COMMIT ACTIVITY (30D)</text>
-  <text x="424" y="438" text-anchor="end" class="mono chart-meta">avg 7.3/d · max 33</text>
+  <text x="424" y="438" text-anchor="end" class="mono chart-meta">30d preview · sync via Actions</text>
 
   <line x1="44" y1="456" x2="424" y2="456" class="gridline" />
   <line x1="44" y1="502" x2="424" y2="502" class="gridline" />
   <line x1="44" y1="548" x2="424" y2="548" class="gridline" />
 
-  <path d="M 44.0 545.6 C 50.6 545.6, 50.6 499.5, 57.1 499.5 C 63.7 499.5, 63.7 538.3, 70.2 538.3 C 76.8 538.3, 76.8 514.1, 83.3 514.1 C 89.9 514.1, 89.9 548.0, 96.4 548.0 C 103.0 548.0, 103.0 548.0, 109.5 548.0 C 116.1 548.0, 116.1 540.7, 122.6 540.7 C 129.2 540.7, 129.2 545.6, 135.7 545.6 C 142.3 545.6, 142.3 543.2, 148.8 543.2 C 155.4 543.2, 155.4 548.0, 161.9 548.0 C 168.5 548.0, 168.5 548.0, 175.0 548.0 C 181.6 548.0, 181.6 475.3, 188.1 475.3 C 194.7 475.3, 194.7 533.5, 201.2 533.5 C 207.8 533.5, 207.8 548.0, 214.3 548.0 C 220.9 548.0, 220.9 468.0, 227.4 468.0 C 234.0 468.0, 234.0 521.3, 240.6 521.3 C 247.1 521.3, 247.1 543.2, 253.7 543.2 C 260.2 543.2, 260.2 548.0, 266.8 548.0 C 273.3 548.0, 273.3 538.3, 279.9 538.3 C 286.4 538.3, 286.4 545.6, 293.0 545.6 C 299.5 545.6, 299.5 545.6, 306.1 545.6 C 312.6 545.6, 312.6 509.2, 319.2 509.2 C 325.7 509.2, 325.7 487.4, 332.3 487.4 C 338.8 487.4, 338.8 518.9, 345.4 518.9 C 351.9 518.9, 351.9 526.2, 358.5 526.2 C 365.0 526.2, 365.0 545.6, 371.6 545.6 C 378.1 545.6, 378.1 548.0, 384.7 548.0 C 391.2 548.0, 391.2 543.2, 397.8 543.2 C 404.3 543.2, 404.3 523.8, 410.9 523.8 C 417.4 523.8, 417.4 523.8, 424.0 523.8 L 424.0 548.0 L 44.0 548.0 Z" fill="url(#areaGrad)" />
-  <path d="M 44.0 545.6 C 50.6 545.6, 50.6 499.5, 57.1 499.5 C 63.7 499.5, 63.7 538.3, 70.2 538.3 C 76.8 538.3, 76.8 514.1, 83.3 514.1 C 89.9 514.1, 89.9 548.0, 96.4 548.0 C 103.0 548.0, 103.0 548.0, 109.5 548.0 C 116.1 548.0, 116.1 540.7, 122.6 540.7 C 129.2 540.7, 129.2 545.6, 135.7 545.6 C 142.3 545.6, 142.3 543.2, 148.8 543.2 C 155.4 543.2, 155.4 548.0, 161.9 548.0 C 168.5 548.0, 168.5 548.0, 175.0 548.0 C 181.6 548.0, 181.6 475.3, 188.1 475.3 C 194.7 475.3, 194.7 533.5, 201.2 533.5 C 207.8 533.5, 207.8 548.0, 214.3 548.0 C 220.9 548.0, 220.9 468.0, 227.4 468.0 C 234.0 468.0, 234.0 521.3, 240.6 521.3 C 247.1 521.3, 247.1 543.2, 253.7 543.2 C 260.2 543.2, 260.2 548.0, 266.8 548.0 C 273.3 548.0, 273.3 538.3, 279.9 538.3 C 286.4 538.3, 286.4 545.6, 293.0 545.6 C 299.5 545.6, 299.5 545.6, 306.1 545.6 C 312.6 545.6, 312.6 509.2, 319.2 509.2 C 325.7 509.2, 325.7 487.4, 332.3 487.4 C 338.8 487.4, 338.8 518.9, 345.4 518.9 C 351.9 518.9, 351.9 526.2, 358.5 526.2 C 365.0 526.2, 365.0 545.6, 371.6 545.6 C 378.1 545.6, 378.1 548.0, 384.7 548.0 C 391.2 548.0, 391.2 543.2, 397.8 543.2 C 404.3 543.2, 404.3 523.8, 410.9 523.8 C 417.4 523.8, 417.4 523.8, 424.0 523.8" class="series-line" />
-  <circle cx="424.0" cy="523.8" r="3.5" class="pulse" />
+  <path d="M 44.0 539.1 C 50.6 539.1, 50.6 521.3, 57.1 521.3 C 63.7 521.3, 63.7 530.2, 70.2 530.2 C 76.8 530.2, 76.8 548.0, 83.3 548.0 C 89.9 548.0, 89.9 512.4, 96.4 512.4 C 103.0 512.4, 103.0 494.7, 109.5 494.7 C 116.1 494.7, 116.1 521.3, 122.6 521.3 C 129.2 521.3, 129.2 530.2, 135.7 530.2 C 142.3 530.2, 142.3 503.6, 148.8 503.6 C 155.4 503.6, 155.4 485.8, 161.9 485.8 C 168.5 485.8, 168.5 512.4, 175.0 512.4 C 181.6 512.4, 181.6 539.1, 188.1 539.1 C 194.7 539.1, 194.7 548.0, 201.2 548.0 C 207.8 548.0, 207.8 521.3, 214.3 521.3 C 220.9 521.3, 220.9 503.6, 227.4 503.6 C 234.0 503.6, 234.0 476.9, 240.6 476.9 C 247.1 476.9, 247.1 494.7, 253.7 494.7 C 260.2 494.7, 260.2 512.4, 266.8 512.4 C 273.3 512.4, 273.3 530.2, 279.9 530.2 C 286.4 530.2, 286.4 503.6, 293.0 503.6 C 299.5 503.6, 299.5 485.8, 306.1 485.8 C 312.6 485.8, 312.6 468.0, 319.2 468.0 C 325.7 468.0, 325.7 503.6, 332.3 503.6 C 338.8 503.6, 338.8 521.3, 345.4 521.3 C 351.9 521.3, 351.9 530.2, 358.5 530.2 C 365.0 530.2, 365.0 494.7, 371.6 494.7 C 378.1 494.7, 378.1 476.9, 384.7 476.9 C 391.2 476.9, 391.2 512.4, 397.8 512.4 C 404.3 512.4, 404.3 503.6, 410.9 503.6 C 417.4 503.6, 417.4 485.8, 424.0 485.8 L 424.0 548.0 L 44.0 548.0 Z" fill="url(#areaGrad)" />
+  <path d="M 44.0 539.1 C 50.6 539.1, 50.6 521.3, 57.1 521.3 C 63.7 521.3, 63.7 530.2, 70.2 530.2 C 76.8 530.2, 76.8 548.0, 83.3 548.0 C 89.9 548.0, 89.9 512.4, 96.4 512.4 C 103.0 512.4, 103.0 494.7, 109.5 494.7 C 116.1 494.7, 116.1 521.3, 122.6 521.3 C 129.2 521.3, 129.2 530.2, 135.7 530.2 C 142.3 530.2, 142.3 503.6, 148.8 503.6 C 155.4 503.6, 155.4 485.8, 161.9 485.8 C 168.5 485.8, 168.5 512.4, 175.0 512.4 C 181.6 512.4, 181.6 539.1, 188.1 539.1 C 194.7 539.1, 194.7 548.0, 201.2 548.0 C 207.8 548.0, 207.8 521.3, 214.3 521.3 C 220.9 521.3, 220.9 503.6, 227.4 503.6 C 234.0 503.6, 234.0 476.9, 240.6 476.9 C 247.1 476.9, 247.1 494.7, 253.7 494.7 C 260.2 494.7, 260.2 512.4, 266.8 512.4 C 273.3 512.4, 273.3 530.2, 279.9 530.2 C 286.4 530.2, 286.4 503.6, 293.0 503.6 C 299.5 503.6, 299.5 485.8, 306.1 485.8 C 312.6 485.8, 312.6 468.0, 319.2 468.0 C 325.7 468.0, 325.7 503.6, 332.3 503.6 C 338.8 503.6, 338.8 521.3, 345.4 521.3 C 351.9 521.3, 351.9 530.2, 358.5 530.2 C 365.0 530.2, 365.0 494.7, 371.6 494.7 C 378.1 494.7, 378.1 476.9, 384.7 476.9 C 391.2 476.9, 391.2 512.4, 397.8 512.4 C 404.3 512.4, 404.3 503.6, 410.9 503.6 C 417.4 503.6, 417.4 485.8, 424.0 485.8" class="series-line" />
+  <circle cx="424.0" cy="485.8" r="3.5" class="pulse" />
 
   <text x="44" y="571" class="mono chart-meta">30d ago</text>
-  <text x="234" y="571" text-anchor="middle" class="mono chart-meta">latest: my-workout-app</text>
+  <text x="234" y="571" text-anchor="middle" class="mono chart-meta">latest: alinekoeerad</text>
   <text x="424" y="571" text-anchor="end" class="mono chart-meta">today</text>
 
   <!-- Right 2x2 Stat Panels -->
   <!-- Card 1: Commits (1Y) -->
   <rect x="454" y="416" width="163" height="78" rx="8" class="card" />
   <text x="468" y="436" class="mono kpi-label">COMMITS (1Y)</text>
-  <text x="468" y="465" class="mono kpi-val">510</text>
-  <text x="468" y="483" class="mono kpi-sub">9 repos · 3★</text>
+  <text x="468" y="465" class="mono kpi-val">—</text>
+  <text x="468" y="483" class="mono kpi-sub">syncing via Actions</text>
 
   <!-- Card 2: Coding Streak -->
   <rect x="629" y="416" width="163" height="78" rx="8" class="card" />
   <text x="643" y="436" class="mono kpi-label">CODING STREAK</text>
-  <text x="643" y="465" class="mono kpi-val" style="fill: #1a7f37;">3d</text>
-  <text x="643" y="483" class="mono kpi-sub">best 8d · 365d</text>
+  <text x="643" y="465" class="mono kpi-val" style="fill: #1a7f37;">—</text>
+  <text x="643" y="483" class="mono kpi-sub">daily streak tracker</text>
 
   <!-- Card 3: Peak Window (IRST) -->
   <rect x="454" y="506" width="163" height="78" rx="8" class="card" />
   <text x="468" y="526" class="mono kpi-label">PEAK (IRST)</text>
-  <text x="468" y="553" class="mono kpi-val-sm">17:00–21:00</text>
-  <text x="468" y="573" class="mono kpi-sub">Evening Dev · UTC+3:30</text>
+  <text x="468" y="553" class="mono kpi-val-sm">22:00–02:00</text>
+  <text x="468" y="573" class="mono kpi-sub">Night Owl · UTC+3:30</text>
 
   <!-- Card 4: Hub Health -->
   <rect x="629" y="506" width="163" height="78" rx="8" class="card" />
@@ -157,5 +150,12 @@
   <!-- Bottom Typing Prompt -->
   <text x="28" y="624" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan></text>
   <text x="68" y="624" class="mono cmd" textLength="163" lengthAdjust="spacing" clip-path="url(#typeClip)">ssh ali@alinr2002.ir</text>
-  <rect x="69" y="611" width="8" height="16" class="cursor" />
+  <rect x="69" y="611" width="8" height="16" class="cursor">
+    <animate attributeName="x"
+             values="69;69;77.15;85.3;93.45;101.6;109.75;117.9;126.05;134.2;142.35;150.5;158.65;166.8;174.95;183.1;191.25;199.4;207.55;215.7;223.85;232;232;69;69"
+             keyTimes="0;0.04;0.06;0.08;0.1;0.12;0.14;0.16;0.18;0.2;0.22;0.24;0.26;0.28;0.3;0.32;0.34;0.36;0.38;0.4;0.42;0.44;0.86;0.94;1"
+             calcMode="discrete"
+             dur="7.5s"
+             repeatCount="indefinite" />
+  </rect>
 </svg>

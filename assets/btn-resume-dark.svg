@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 40" width="230" height="40" role="img" aria-label="Open Resume PDF">
+  <style>
+    .btn-bg { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13px; }
+    .arrow { fill: #3fb950; font-weight: bold; }
+    .label { fill: #e6edf3; font-weight: 600; }
+    .ext { fill: #58a6ff; font-weight: bold; }
+  </style>
+  <rect x="0.5" y="0.5" width="229" height="39" rx="8" class="btn-bg" />
+  <text x="115" y="24.5" text-anchor="middle" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="label">open resume.pdf</tspan>  <tspan class="ext">↗</tspan></text>
+</svg>

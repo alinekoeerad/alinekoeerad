@@ -7,6 +7,7 @@ import json
 import os
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -14,6 +15,7 @@ from xml.sax.saxutils import escape
 
 DEFAULT_USERNAME = "alinekoeerad"
 HUB_URL = "https://alinr2002.ir"
+TYPED_COMMAND = "ssh ali@alinr2002.ir"
 IRST = timezone(timedelta(hours=3, minutes=30))
 DEFAULT_LANGS = ["python", "go", "typescript", "csharp", "cpp", "sql"]
 DEFAULT_SERIES_30D = [
@@ -284,7 +286,12 @@ def build_timeseries_paths(
 
     if len(points) == 1:
         px, py = points[0]
-        return f"M {px:.1f} {py:.1f}", f"M {px:.1f} {baseline:.1f} L {px:.1f} {py:.1f} L {px:.1f} {baseline:.1f} Z", px, py
+        return (
+            f"M {px:.1f} {py:.1f}",
+            f"M {px:.1f} {baseline:.1f} L {px:.1f} {py:.1f} L {px:.1f} {baseline:.1f} Z",
+            px,
+            py,
+        )
 
     line_parts = [f"M {points[0][0]:.1f} {points[0][1]:.1f}"]
     for i in range(len(points) - 1):
@@ -297,6 +304,55 @@ def build_timeseries_paths(
     last_x, last_y = points[-1]
     area_d = f"{line_d} L {last_x:.1f} {baseline:.1f} L {points[0][0]:.1f} {baseline:.1f} Z"
     return line_d, area_d, last_x, last_y
+
+
+def build_typing_animation(
+    command: str,
+    start_x: float = 68.0,
+    char_w: float = 8.15,
+) -> dict[str, str]:
+    """Build synchronized character-by-character SMIL values for clipPath & cursor."""
+    n = len(command)
+    total_w = round(n * char_w, 2)
+
+    times = [0.0]
+    widths = [0.0]
+    cursor_xs = [round(start_x + 1.0, 2)]
+
+    for i in range(n + 1):
+        t = 0.04 + (0.40 * i / max(n, 1))
+        w = round(i * char_w, 2)
+        times.append(round(t, 4))
+        widths.append(w)
+        cursor_xs.append(round(start_x + w + 1.0, 2))
+
+    times.extend([0.86, 0.94, 1.0])
+    widths.extend([total_w, 0.0, 0.0])
+    cursor_xs.extend([round(start_x + total_w + 1.0, 2), round(start_x + 1.0, 2), round(start_x + 1.0, 2)])
+
+    return {
+        "key_times": ";".join(f"{t:.4f}".rstrip("0").rstrip(".") or "0" for t in times),
+        "clip_widths": ";".join(f"{w:.2f}".rstrip("0").rstrip(".") or "0" for w in widths),
+        "cursor_xs": ";".join(f"{x:.2f}".rstrip("0").rstrip(".") or "0" for x in cursor_xs),
+        "total_w": f"{total_w:.2f}".rstrip("0").rstrip(".") or "0",
+    }
+
+
+def find_resume_href(repo_root: Path) -> str:
+    """Auto-detect any PDF inside `resume/` (or repo root) regardless of filename."""
+    resume_dir = repo_root / "resume"
+    if resume_dir.is_dir():
+        pdfs = [p for p in resume_dir.iterdir() if p.is_file() and p.suffix.lower() == ".pdf"]
+        if pdfs:
+            latest = max(pdfs, key=lambda p: p.stat().st_mtime)
+            return "./resume/" + urllib.parse.quote(latest.name)
+
+    root_pdfs = [p for p in repo_root.iterdir() if p.is_file() and p.suffix.lower() == ".pdf"]
+    if root_pdfs:
+        latest = max(root_pdfs, key=lambda p: p.stat().st_mtime)
+        return "./" + urllib.parse.quote(latest.name)
+
+    return "./resume"
 
 
 def fetch_graphql(username: str, token: str) -> dict | None:
@@ -509,6 +565,8 @@ def render_svg(theme_name: str, stats: dict) -> str:
         hub_sub = "self-hosted hub"
         hub_color = c["muted"]
 
+    typing = build_typing_animation(TYPED_COMMAND)
+
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 660" width="100%" height="100%" role="img" aria-label="Ali Nekoee Rad Terminal Profile">
   <defs>
     <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -518,8 +576,8 @@ def render_svg(theme_name: str, stats: dict) -> str:
     <clipPath id="typeClip">
       <rect x="68" y="606" width="0" height="26">
         <animate attributeName="width"
-                 values="0;163;163;0;0"
-                 keyTimes="0;0.34;0.82;0.90;1"
+                 values="{typing["clip_widths"]}"
+                 keyTimes="{typing["key_times"]}"
                  calcMode="discrete"
                  dur="7.5s"
                  repeatCount="indefinite" />
@@ -552,7 +610,7 @@ def render_svg(theme_name: str, stats: dict) -> str:
     .pulse {{ fill: {c["accent"]}; animation: pulseDot 2.2s ease-in-out infinite; }}
     .cursor {{
       fill: {c["accent"]};
-      animation: blink 1s step-end infinite, typeCursor 7.5s steps(20, end) infinite;
+      animation: blink 1s step-end infinite;
     }}
     @keyframes blink {{
       0%, 100% {{ opacity: 1; }}
@@ -561,13 +619,6 @@ def render_svg(theme_name: str, stats: dict) -> str:
     @keyframes pulseDot {{
       0%, 100% {{ opacity: 1; }}
       50% {{ opacity: 0.35; }}
-    }}
-    @keyframes typeCursor {{
-      0% {{ transform: translateX(0px); }}
-      34% {{ transform: translateX(163px); }}
-      82% {{ transform: translateX(163px); }}
-      90% {{ transform: translateX(0px); }}
-      100% {{ transform: translateX(0px); }}
     }}
   </style>
 
@@ -662,9 +713,53 @@ def render_svg(theme_name: str, stats: dict) -> str:
 
   <!-- Bottom Typing Prompt -->
   <text x="28" y="624" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan></text>
-  <text x="68" y="624" class="mono cmd" textLength="163" lengthAdjust="spacing" clip-path="url(#typeClip)">ssh ali@alinr2002.ir</text>
-  <rect x="69" y="611" width="8" height="16" class="cursor" />
+  <text x="68" y="624" class="mono cmd" textLength="{typing["total_w"]}" lengthAdjust="spacing" clip-path="url(#typeClip)">{escape(TYPED_COMMAND)}</text>
+  <rect x="69" y="611" width="8" height="16" class="cursor">
+    <animate attributeName="x"
+             values="{typing["cursor_xs"]}"
+             keyTimes="{typing["key_times"]}"
+             calcMode="discrete"
+             dur="7.5s"
+             repeatCount="indefinite" />
+  </rect>
 </svg>
+"""
+
+
+def render_resume_button_svg(theme_name: str) -> str:
+    """Render a compact terminal-styled PDF resume button SVG."""
+    c = THEMES[theme_name]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 40" width="230" height="40" role="img" aria-label="Open Resume PDF">
+  <style>
+    .btn-bg {{ fill: {c["card"]}; stroke: {c["border"]}; stroke-width: 1; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13px; }}
+    .arrow {{ fill: {c["accent"]}; font-weight: bold; }}
+    .label {{ fill: {c["cmd"]}; font-weight: 600; }}
+    .ext {{ fill: {c["dir"]}; font-weight: bold; }}
+  </style>
+  <rect x="0.5" y="0.5" width="229" height="39" rx="8" class="btn-bg" />
+  <text x="115" y="24.5" text-anchor="middle" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="label">open resume.pdf</tspan>  <tspan class="ext">↗</tspan></text>
+</svg>
+"""
+
+
+def render_readme(resume_href: str) -> str:
+    """Render README.md with non-clickable terminal and clickable resume button."""
+    return f"""<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
+    <img alt="Ali Nekoee Rad Terminal Profile" src="./assets/terminal-dark.svg" width="100%">
+  </picture>
+  <br><br>
+  <a href="{resume_href}">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-resume-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/btn-resume-light.svg">
+      <img alt="Open Resume (PDF)" src="./assets/btn-resume-dark.svg">
+    </picture>
+  </a>
+</div>
 """
 
 
@@ -674,13 +769,23 @@ def main() -> None:
 
     stats = collect_stats(username, token)
 
-    out_dir = Path(__file__).resolve().parent.parent / "assets"
+    repo_root = Path(__file__).resolve().parent.parent
+    out_dir = repo_root / "assets"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for theme_name in ("dark", "light"):
         svg_path = out_dir / f"terminal-{theme_name}.svg"
         svg_path.write_text(render_svg(theme_name, stats), encoding="utf-8")
         print(f"Generated {svg_path}")
+
+        btn_path = out_dir / f"btn-resume-{theme_name}.svg"
+        btn_path.write_text(render_resume_button_svg(theme_name), encoding="utf-8")
+        print(f"Generated {btn_path}")
+
+    resume_href = find_resume_href(repo_root)
+    readme_path = repo_root / "README.md"
+    readme_path.write_text(render_readme(resume_href), encoding="utf-8")
+    print(f"Updated {readme_path} -> {resume_href}")
 
 
 if __name__ == "__main__":

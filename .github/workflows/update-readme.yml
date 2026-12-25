@@ -8,6 +8,7 @@ on:
     paths:
       - "scripts/generate_terminal.py"
       - ".github/workflows/update-readme.yml"
+      - "resume/**"
 
 permissions:
   contents: write
@@ -32,12 +33,12 @@ jobs:
 
       - name: Commit and push updated SVGs
         run: |
-          if git diff --quiet assets/; then
-            echo "No changes to terminal SVGs."
+          if git diff --quiet assets/ README.md; then
+            echo "No changes to terminal SVGs or README."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/terminal-dark.svg assets/terminal-light.svg
+          git add assets/terminal-dark.svg assets/terminal-light.svg assets/btn-resume-dark.svg assets/btn-resume-light.svg README.md
           git commit -m "Update terminal SVG [skip ci]"
           git push
