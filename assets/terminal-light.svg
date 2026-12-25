@@ -36,12 +36,12 @@
   <text x="28" y="192" class="mono text">From bilingual multimodal RAG pipelines and self-hosted hubs to autonomous robots.</text>
 
   <text x="28" y="224" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls langs/</tspan></text>
-  <text x="28" y="246" class="mono dir">python/</text>
-  <text x="155" y="246" class="mono dir">go/</text>
-  <text x="282" y="246" class="mono dir">typescript/</text>
-  <text x="409" y="246" class="mono dir">csharp/</text>
-  <text x="536" y="246" class="mono dir">cpp/</text>
-  <text x="663" y="246" class="mono dir">sql/</text>
+  <text x="28" y="246" class="mono dir">typescript/</text>
+  <text x="155" y="246" class="mono dir">python/</text>
+  <text x="282" y="246" class="mono dir">javascript/</text>
+  <text x="409" y="246" class="mono dir">go/</text>
+  <text x="536" y="246" class="mono dir">php/</text>
+  <text x="663" y="246" class="mono dir">c/</text>
 
   <text x="28" y="278" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls stack/</tspan></text>
   <text x="28" y="300" class="mono dir">fastapi/</text>
@@ -62,8 +62,8 @@
   <text x="28" y="406" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">systemctl status github</tspan></text>
   <text x="28" y="428" class="mono"><tspan class="green">●</tspan> <tspan class="cmd" font-weight="bold">github.service</tspan> <tspan class="muted">— live coding &amp; commit activity</tspan></text>
   <text x="48" y="448" class="mono muted">Loaded: loaded (/etc/ali/github.service; enabled)</text>
-  <text x="48" y="468" class="mono"><tspan class="muted">Active:</tspan> <tspan class="green">active (running)</tspan> <tspan class="muted">· alinr2002.ir · syncing via GitHub Actions</tspan></text>
-  <text x="48" y="488" class="mono muted">Latest: alinekoeerad</text>
+  <text x="48" y="468" class="mono"><tspan class="muted">Active:</tspan> <tspan class="green">active (running)</tspan> <tspan class="muted">· 506 commits · 9 repos · 3 stars</tspan></text>
+  <text x="48" y="488" class="mono muted">Latest: my-workout-app · pushed 2026-12-25</text>
 
   <text x="28" y="520" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">uptime</tspan></text>
   <text x="28" y="542" class="mono text">Tehran, Iran · alinr2002.ir · synced 2026-12-25</text>
