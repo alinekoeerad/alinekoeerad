@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate dark and light macOS tmux + Grafana-inspired terminal SVGs for GitHub README."""
+"""Generate dark and light macOS terminal + Grafana telemetry profile SVGs."""
 
 from __future__ import annotations
 
@@ -15,14 +15,12 @@ from xml.sax.saxutils import escape
 DEFAULT_USERNAME = "alinekoeerad"
 HUB_URL = "https://alinr2002.ir"
 IRST = timezone(timedelta(hours=3, minutes=30))
-
 DEFAULT_LANGS = ["python", "go", "typescript", "csharp", "cpp", "sql"]
-FALLBACK_30D = [
-    1, 2, 1, 4, 3, 2, 5, 4, 2, 1,
-    3, 6, 4, 5, 3, 2, 4, 7, 5, 3,
-    2, 4, 6, 5, 3, 4, 8, 5, 4, 6,
+DEFAULT_SERIES_30D = [
+    1, 3, 2, 0, 4, 6, 3, 2, 5, 7,
+    4, 1, 0, 3, 5, 8, 6, 4, 2, 5,
+    7, 9, 5, 3, 2, 6, 8, 4, 5, 7,
 ]
-
 IGNORED_LANGS = {
     "html",
     "css",
@@ -45,31 +43,29 @@ LANG_ALIASES = {
 THEMES = {
     "dark": {
         "bg": "#0d1117",
-        "card_bg": "#161b22",
+        "card": "#161b22",
         "border": "#30363d",
         "bar": "#21262d",
-        "grid": "#21262d",
+        "grid": "#30363d",
         "muted": "#8b949e",
         "cmd": "#e6edf3",
         "name": "#ffffff",
         "text": "#c9d1d9",
         "dir": "#58a6ff",
         "accent": "#3fb950",
-        "warn": "#d29922",
     },
     "light": {
         "bg": "#ffffff",
-        "card_bg": "#f6f8fa",
+        "card": "#f6f8fa",
         "border": "#d0d7de",
         "bar": "#eaeef2",
-        "grid": "#e6ebf1",
+        "grid": "#d0d7de",
         "muted": "#57606a",
         "cmd": "#1f2328",
         "name": "#1f2328",
         "text": "#24292f",
         "dir": "#0969da",
         "accent": "#1a7f37",
-        "warn": "#9a6700",
     },
 }
 
@@ -110,15 +106,8 @@ query($login: String!) {
         }
       }
     }
-  }
-}
-"""
-
-COMMIT_TIMES_QUERY = """
-query($login: String!) {
-  user(login: $login) {
-    repositories(
-      first: 8
+    recentRepos: repositories(
+      first: 10
       ownerAffiliations: OWNER
       isFork: false
       orderBy: { field: PUSHED_AT, direction: DESC }
@@ -150,7 +139,7 @@ query($login: String!) {
 def normalize_lang(raw_name: str) -> str | None:
     """Normalize a GitHub language name and filter non-programming noise."""
     lowered = raw_name.strip().lower()
-    if lowered in IGNORED_LANGS:
+    if lowered in IGNORED_LANGS or not lowered:
         return None
     return LANG_ALIASES.get(lowered, lowered)
 
@@ -170,20 +159,24 @@ def top_languages(lang_bytes: dict[str, int], limit: int = 6) -> list[str]:
     return result
 
 
-def truncate_text(text: str, max_len: int = 14) -> str:
-    """Truncate text cleanly with an ellipsis so it fits inside stat cards."""
-    if len(text) <= max_len:
-        return text
-    return text[: max_len - 1] + "…"
+def truncate_text(value: str, max_len: int = 18) -> str:
+    """Truncate text cleanly with ellipsis if it exceeds `max_len`."""
+    if len(value) <= max_len:
+        return value
+    return value[: max_len - 1] + "…"
 
 
-def compute_streaks_and_30d(days: list[dict]) -> tuple[int, int, list[int]]:
-    """Compute current streak, best streak, and last 30 days of contribution counts."""
+def compute_streaks_and_series(days: list[dict]) -> tuple[list[int], int, int]:
+    """Compute 30-day commit series, current streak, and best streak."""
     if not days:
-        return 0, 0, list(FALLBACK_30D)
+        return list(DEFAULT_SERIES_30D), 0, 0
 
     ordered = sorted(days, key=lambda d: d.get("date", ""))
     counts = [int(d.get("contributionCount") or 0) for d in ordered]
+
+    series_30d = counts[-30:]
+    if len(series_30d) < 30:
+        series_30d = ([0] * (30 - len(series_30d))) + series_30d
 
     best_streak = 0
     running = 0
@@ -195,7 +188,6 @@ def compute_streaks_and_30d(days: list[dict]) -> tuple[int, int, list[int]]:
         else:
             running = 0
 
-    # Walk backwards; allow today (last entry) to be 0 without breaking yesterday's streak.
     idx = len(counts) - 1
     if idx >= 0 and counts[idx] == 0:
         idx -= 1
@@ -204,120 +196,112 @@ def compute_streaks_and_30d(days: list[dict]) -> tuple[int, int, list[int]]:
         current_streak += 1
         idx -= 1
 
-    daily_30d = counts[-30:]
-    if len(daily_30d) < 30:
-        daily_30d = [0] * (30 - len(daily_30d)) + daily_30d
-
-    return current_streak, best_streak, daily_30d
+    return series_30d, current_streak, best_streak
 
 
 def compute_peak_window(timestamps: list[str]) -> tuple[str, str]:
-    """Find the most active 4-hour coding window in IRST (UTC+03:30)."""
+    """Compute the 4-hour peak coding window in IRST (UTC+03:30)."""
     if not timestamps:
         return "22:00–02:00", "Night Owl"
 
-    buckets = [0] * 24
+    hours = [0] * 24
+    parsed_any = False
     for ts in timestamps:
         try:
-            dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
-            hour = dt.astimezone(IRST).hour
-            buckets[hour] += 1
+            dt = datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(IRST)
+            hours[dt.hour] += 1
+            parsed_any = True
         except ValueError:
             continue
 
-    if sum(buckets) == 0:
+    if not parsed_any:
         return "22:00–02:00", "Night Owl"
 
     best_start = 22
     best_sum = -1
-    for h in range(24):
-        window_sum = sum(buckets[(h + offset) % 24] for offset in range(4))
+    for start in range(24):
+        window_sum = sum(hours[(start + offset) % 24] for offset in range(4))
         if window_sum > best_sum:
             best_sum = window_sum
-            best_start = h
+            best_start = start
 
     end_hour = (best_start + 4) % 24
-    window_str = f"{best_start:02d}:00–{end_hour:02d}:00"
-
-    if best_start >= 22 or best_start <= 1:
+    midpoint = (best_start + 2) % 24
+    if midpoint >= 21 or midpoint <= 3:
         label = "Night Owl"
-    elif 2 <= best_start <= 5:
-        label = "Late Night"
-    elif 6 <= best_start <= 9:
+    elif 4 <= midpoint <= 9:
         label = "Early Bird"
-    elif 10 <= best_start <= 13:
+    elif 10 <= midpoint <= 16:
         label = "Daytime Dev"
-    elif 14 <= best_start <= 17:
-        label = "Afternoon"
     else:
-        label = "Evening Coder"
+        label = "Evening Dev"
 
-    return window_str, label
+    return f"{best_start:02d}:00–{end_hour:02d}:00", label
 
 
-def ping_hub(url: str = HUB_URL) -> tuple[bool, str, str]:
-    """Measure live HTTP status and latency of the personal tech hub."""
+def check_hub_health(url: str = HUB_URL) -> dict:
+    """Ping the self-hosted hub and measure HTTP status & latency."""
+    headers = {"User-Agent": "alinekoeerad-readme-telemetry/1.0"}
     for method in ("HEAD", "GET"):
-        req = urllib.request.Request(
-            url,
-            headers={"User-Agent": "alinekoeerad-readme-telemetry"},
-            method=method,
-        )
+        req = urllib.request.Request(url, headers=headers, method=method)
         start = time.perf_counter()
         try:
             with urllib.request.urlopen(req, timeout=6) as resp:
-                elapsed_ms = max(1, int((time.perf_counter() - start) * 1000))
-                code = resp.getcode()
+                elapsed_ms = int(round((time.perf_counter() - start) * 1000))
+                code = int(getattr(resp, "status", 200))
                 if 200 <= code < 400:
-                    return True, f"{code} OK", f"{elapsed_ms}ms"
-                return False, f"HTTP {code}", f"{elapsed_ms}ms"
+                    return {"up": True, "status": f"{code} OK", "latency_ms": elapsed_ms}
+                return {"up": False, "status": "STANDBY", "latency_ms": None}
         except urllib.error.HTTPError as err:
-            if err.code == 405 and method == "HEAD":
+            if method == "HEAD" and err.code == 405:
                 continue
-            elapsed_ms = max(1, int((time.perf_counter() - start) * 1000))
-            return False, f"HTTP {err.code}", f"{elapsed_ms}ms"
+            return {"up": False, "status": "STANDBY", "latency_ms": None}
         except (urllib.error.URLError, TimeoutError):
-            return False, "STANDBY", "—"
-    return False, "STANDBY", "—"
+            return {"up": False, "status": "STANDBY", "latency_ms": None}
+    return {"up": False, "status": "STANDBY", "latency_ms": None}
 
 
-def build_smooth_chart_paths(
+def build_timeseries_paths(
     values: list[int],
-    x0: float,
-    y0: float,
-    w: float,
-    h: float,
+    x0: float = 44.0,
+    y0: float = 456.0,
+    width: float = 380.0,
+    height: float = 92.0,
 ) -> tuple[str, str, float, float]:
-    """Build smooth quadratic SVG line and closed area paths for a 30d series."""
+    """Build smooth SVG line and closed area paths for a 30-day series."""
     if not values:
-        values = [0, 0]
-    elif len(values) == 1:
-        values = [values[0], values[0]]
-
-    max_val = max(max(values), 1)
+        values = [0] * 30
     n = len(values)
-    pts: list[tuple[float, float]] = []
+    max_val = max(values)
+    top_scale = max(max_val * 1.15, 1.0)
+    baseline = y0 + height
+
+    points: list[tuple[float, float]] = []
     for i, val in enumerate(values):
-        x = x0 + (i / (n - 1)) * w
-        y = y0 + h - (val / max_val) * h
-        pts.append((round(x, 1), round(y, 1)))
+        x = x0 + (i / max(n - 1, 1)) * width
+        y = baseline - (val / top_scale) * height
+        points.append((x, y))
 
-    line_parts = [f"M {pts[0][0]} {pts[0][1]}"]
-    for i in range(1, len(pts) - 1):
-        mid_x = round((pts[i][0] + pts[i + 1][0]) / 2, 1)
-        mid_y = round((pts[i][1] + pts[i + 1][1]) / 2, 1)
-        line_parts.append(f"Q {pts[i][0]} {pts[i][1]} {mid_x} {mid_y}")
-    line_parts.append(f"T {pts[-1][0]} {pts[-1][1]}")
+    if len(points) == 1:
+        px, py = points[0]
+        return f"M {px:.1f} {py:.1f}", f"M {px:.1f} {baseline:.1f} L {px:.1f} {py:.1f} L {px:.1f} {baseline:.1f} Z", px, py
 
-    line_path = " ".join(line_parts)
-    bottom_y = round(y0 + h, 1)
-    area_path = f"{line_path} L {pts[-1][0]} {bottom_y} L {pts[0][0]} {bottom_y} Z"
-    return line_path, area_path, pts[-1][0], pts[-1][1]
+    line_parts = [f"M {points[0][0]:.1f} {points[0][1]:.1f}"]
+    for i in range(len(points) - 1):
+        x1, y1 = points[i]
+        x2, y2 = points[i + 1]
+        cx = (x1 + x2) / 2.0
+        line_parts.append(f"C {cx:.1f} {y1:.1f}, {cx:.1f} {y2:.1f}, {x2:.1f} {y2:.1f}")
+
+    line_d = " ".join(line_parts)
+    last_x, last_y = points[-1]
+    area_d = f"{line_d} L {last_x:.1f} {baseline:.1f} L {points[0][0]:.1f} {baseline:.1f} Z"
+    return line_d, area_d, last_x, last_y
 
 
-def post_graphql(query: str, username: str, token: str) -> dict | None:
-    """Execute a GitHub GraphQL query and return the `data.user` dict."""
-    payload = json.dumps({"query": query, "variables": {"login": username}}).encode("utf-8")
+def fetch_graphql(username: str, token: str) -> dict | None:
+    """Fetch contributions, calendar, repos, stars, languages, and commit times."""
+    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": username}}).encode("utf-8")
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=payload,
@@ -334,12 +318,7 @@ def post_graphql(query: str, username: str, token: str) -> dict | None:
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
         return None
 
-    return (body.get("data") or {}).get("user")
-
-
-def fetch_graphql(username: str, token: str) -> dict | None:
-    """Fetch live GitHub contributions, calendar, repos, and commit peak hours."""
-    user = post_graphql(GRAPHQL_QUERY, username, token)
+    user = (body.get("data") or {}).get("user")
     if not user:
         return None
 
@@ -348,11 +327,11 @@ def fetch_graphql(username: str, token: str) -> dict | None:
         contrib.get("restrictedContributionsCount") or 0
     )
 
-    calendar = contrib.get("contributionCalendar") or {}
+    weeks = ((contrib.get("contributionCalendar") or {}).get("weeks")) or []
     days: list[dict] = []
-    for week in calendar.get("weeks") or []:
+    for week in weeks:
         days.extend(week.get("contributionDays") or [])
-    current_streak, best_streak, daily_30d = compute_streaks_and_30d(days)
+    series_30d, current_streak, best_streak = compute_streaks_and_series(days)
 
     repos_data = user.get("repositories") or {}
     nodes = repos_data.get("nodes") or []
@@ -374,22 +353,17 @@ def fetch_graphql(username: str, token: str) -> dict | None:
         public_repos[0] if public_repos else None,
     )
 
-    # Fetch recent commit timestamps for peak coding window in IRST.
     timestamps: list[str] = []
-    times_user = post_graphql(COMMIT_TIMES_QUERY, username, token)
-    if times_user:
-        for repo in (times_user.get("repositories") or {}).get("nodes") or []:
-            branch = repo.get("defaultBranchRef") or {}
-            target = branch.get("target") or {}
-            history = (target.get("history") or {}).get("nodes") or []
-            for commit in history:
-                author_login = (
-                    ((commit.get("author") or {}).get("user") or {}).get("login") or ""
-                )
-                if not author_login or author_login.lower() == username.lower():
-                    ts = commit.get("committedDate")
-                    if ts:
-                        timestamps.append(ts)
+    recent_nodes = ((user.get("recentRepos") or {}).get("nodes")) or []
+    for repo in recent_nodes:
+        target = ((repo.get("defaultBranchRef") or {}).get("target")) or {}
+        history_nodes = ((target.get("history") or {}).get("nodes")) or []
+        for commit in history_nodes:
+            author_login = (((commit.get("author") or {}).get("user")) or {}).get("login")
+            if not author_login or author_login.lower() == username.lower():
+                ts = commit.get("committedDate")
+                if ts:
+                    timestamps.append(ts)
 
     peak_window, peak_label = compute_peak_window(timestamps)
 
@@ -399,11 +373,12 @@ def fetch_graphql(username: str, token: str) -> dict | None:
         "stars": total_stars,
         "langs": top_languages(lang_bytes),
         "latest_repo": latest_repo_node.get("name") if latest_repo_node else username,
+        "series_30d": series_30d,
         "current_streak": current_streak,
         "best_streak": best_streak,
-        "daily_30d": daily_30d,
         "peak_window": peak_window,
         "peak_label": peak_label,
+        "is_live": True,
     }
 
 
@@ -447,237 +422,248 @@ def fetch_rest(username: str) -> dict | None:
         "stars": stars,
         "langs": top_languages(lang_counts),
         "latest_repo": latest_repo_node.get("name") if latest_repo_node else username,
+        "series_30d": list(DEFAULT_SERIES_30D),
         "current_streak": None,
         "best_streak": None,
-        "daily_30d": list(FALLBACK_30D),
         "peak_window": "22:00–02:00",
         "peak_label": "Night Owl",
+        "is_live": False,
     }
 
 
 def collect_stats(username: str, token: str | None) -> dict:
-    """Collect GitHub activity stats and live hub status with graceful fallbacks."""
-    data = fetch_graphql(username, token) if token else None
-    if not data:
-        data = fetch_rest(username)
-
-    if not data:
-        data = {
+    """Collect GitHub activity + hub health with graceful offline fallback."""
+    stats = fetch_graphql(username, token) if token else None
+    if not stats:
+        stats = fetch_rest(username)
+    if not stats:
+        stats = {
             "commits": None,
             "repos": None,
             "stars": None,
             "langs": list(DEFAULT_LANGS),
             "latest_repo": username,
+            "series_30d": list(DEFAULT_SERIES_30D),
             "current_streak": None,
             "best_streak": None,
-            "daily_30d": list(FALLBACK_30D),
             "peak_window": "22:00–02:00",
             "peak_label": "Night Owl",
+            "is_live": False,
         }
 
-    hub_ok, hub_status, hub_latency = ping_hub()
-    data["hub_ok"] = hub_ok
-    data["hub_status"] = hub_status
-    data["hub_latency"] = hub_latency
-    return data
+    stats["hub"] = check_hub_health(HUB_URL)
+    return stats
 
 
 def render_svg(theme_name: str, stats: dict) -> str:
-    """Render the macOS tmux + Grafana-inspired terminal SVG."""
+    """Render the macOS terminal + Grafana telemetry SVG."""
     c = THEMES[theme_name]
     synced_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     langs = stats["langs"]
     lang_xs = [28, 155, 282, 409, 536, 663]
     lang_lines = "\n".join(
-        f'  <text x="{x}" y="232" class="mono dir">{escape(lang)}/</text>'
+        f'  <text x="{x}" y="244" class="mono dir">{escape(lang)}/</text>'
         for x, lang in zip(lang_xs, langs)
     )
 
-    daily_30d = stats["daily_30d"]
-    max_30d = max(daily_30d) if daily_30d else 0
-    avg_30d = (sum(daily_30d) / len(daily_30d)) if daily_30d else 0.0
-    mid_30d = round(max_30d / 2) if max_30d > 1 else 0
-    line_path, area_path, last_x, last_y = build_smooth_chart_paths(
-        daily_30d, x0=54, y0=448, w=368, h=106
+    series = stats["series_30d"]
+    avg_30d = sum(series) / max(len(series), 1)
+    max_30d = max(series) if series else 0
+    line_d, area_d, last_x, last_y = build_timeseries_paths(series)
+
+    latest_repo = escape(truncate_text(str(stats["latest_repo"]), 18))
+    series_meta = (
+        f"avg {avg_30d:.1f}/d · max {max_30d}"
+        if stats["is_live"]
+        else "30d preview · sync via Actions"
     )
 
-    commits_val = str(stats["commits"]) if stats["commits"] is not None else "syncing"
-    if stats["repos"] is not None:
+    if stats["commits"] is not None:
+        commits_val = str(stats["commits"])
         commits_sub = f'{stats["repos"]} repos · {stats["stars"]}★'
+    elif stats["repos"] is not None:
+        commits_val = "—"
+        commits_sub = f'{stats["repos"]} public · {stats["stars"]}★'
     else:
-        commits_sub = "via GitHub Actions"
+        commits_val = "—"
+        commits_sub = "syncing via Actions"
 
     if stats["current_streak"] is not None:
         streak_val = f'{stats["current_streak"]}d'
-        streak_sub = f'best: {stats["best_streak"]}d'
+        streak_sub = f'best {stats["best_streak"]}d · 365d'
     else:
         streak_val = "—"
-        streak_sub = "awaiting sync"
+        streak_sub = "daily streak tracker"
 
     peak_window = escape(str(stats["peak_window"]))
-    peak_label = escape(str(stats["peak_label"]))
+    peak_sub = f'{escape(str(stats["peak_label"]))} · UTC+3:30'
 
-    hub_color_class = "green" if stats["hub_ok"] else "warn"
-    hub_status = escape(str(stats["hub_status"]))
-    latest_short = escape(truncate_text(str(stats["latest_repo"]), 14))
-    hub_sub = f'{escape(str(stats["hub_latency"]))} · {latest_short}'
+    hub = stats["hub"]
+    if hub["up"]:
+        hub_val = escape(str(hub["status"]))
+        hub_sub = f'latency {hub["latency_ms"]}ms'
+        hub_color = c["accent"]
+    else:
+        hub_val = "STANDBY"
+        hub_sub = "self-hosted hub"
+        hub_color = c["muted"]
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 652" width="100%" height="100%" role="img" aria-label="Ali Nekoee Rad Terminal &amp; Telemetry Profile">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 660" width="100%" height="100%" role="img" aria-label="Ali Nekoee Rad Terminal Profile">
   <defs>
-    <linearGradient id="areaGrad-{theme_name}" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{c["accent"]}" stop-opacity="0.32" />
       <stop offset="100%" stop-color="{c["accent"]}" stop-opacity="0.02" />
     </linearGradient>
-    <clipPath id="typeClip-{theme_name}">
-      <rect x="76" y="606" width="0" height="24" class="type-mask" />
+    <clipPath id="typeClip">
+      <rect x="68" y="606" width="0" height="26">
+        <animate attributeName="width"
+                 values="0;163;163;0;0"
+                 keyTimes="0;0.34;0.82;0.90;1"
+                 calcMode="discrete"
+                 dur="7.5s"
+                 repeatCount="indefinite" />
+      </rect>
     </clipPath>
   </defs>
 
   <style>
     .bg {{ fill: {c["bg"]}; stroke: {c["border"]}; stroke-width: 1; }}
-    .card {{ fill: {c["card_bg"]}; stroke: {c["border"]}; stroke-width: 1; }}
+    .card {{ fill: {c["card"]}; stroke: {c["border"]}; stroke-width: 1; }}
     .bar {{ stroke: {c["bar"]}; stroke-width: 1; }}
-    .grid-line {{ stroke: {c["grid"]}; stroke-width: 1; stroke-dasharray: 3 3; }}
-    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13px; }}
+    .divider {{ stroke: {c["border"]}; stroke-width: 1; }}
+    .gridline {{ stroke: {c["grid"]}; stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.7; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 13.5px; }}
     .title {{ fill: {c["muted"]}; font-size: 12px; }}
     .arrow {{ fill: {c["accent"]}; font-weight: bold; }}
     .tilde {{ fill: {c["dir"]}; font-weight: bold; }}
     .cmd {{ fill: {c["cmd"]}; }}
-    .name {{ fill: {c["name"]}; font-size: 15.5px; font-weight: bold; }}
+    .name {{ fill: {c["name"]}; font-size: 16px; font-weight: bold; }}
     .muted {{ fill: {c["muted"]}; }}
     .text {{ fill: {c["text"]}; }}
     .dir {{ fill: {c["dir"]}; }}
     .green {{ fill: {c["accent"]}; font-weight: bold; }}
-    .warn {{ fill: {c["warn"]}; font-weight: bold; }}
-    .badge {{ font-size: 11.5px; }}
-    .panel-title {{ fill: {c["cmd"]}; font-size: 12px; font-weight: bold; }}
-    .axis {{ fill: {c["muted"]}; font-size: 10.5px; }}
-    .kpi-label {{ fill: {c["muted"]}; font-size: 10.5px; font-weight: bold; letter-spacing: 0.4px; }}
-    .kpi-val {{ font-size: 19px; font-weight: bold; }}
-    .kpi-val-sm {{ font-size: 15.5px; font-weight: bold; }}
+    .kpi-label {{ fill: {c["muted"]}; font-size: 10.5px; font-weight: 600; letter-spacing: 0.6px; }}
+    .kpi-val {{ fill: {c["name"]}; font-size: 21px; font-weight: bold; }}
+    .kpi-val-sm {{ fill: {c["dir"]}; font-size: 17px; font-weight: bold; }}
     .kpi-sub {{ fill: {c["muted"]}; font-size: 11px; }}
-    .chart-line {{ fill: none; stroke: {c["accent"]}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }}
-    .live-dot {{ fill: {c["accent"]}; animation: pulse 2s ease-in-out infinite; }}
-    .type-mask {{ animation: typing 7s steps(20, end) infinite; }}
-    .type-cursor {{ fill: {c["accent"]}; animation: cursorMove 7s steps(20, end) infinite, blink 0.9s step-end infinite; }}
-    @keyframes pulse {{
-      0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.35; }}
-    }}
-    @keyframes typing {{
-      0%, 8% {{ width: 0px; }}
-      38%, 82% {{ width: 162px; }}
-      94%, 100% {{ width: 0px; }}
-    }}
-    @keyframes cursorMove {{
-      0%, 8% {{ transform: translateX(0px); }}
-      38%, 82% {{ transform: translateX(162px); }}
-      94%, 100% {{ transform: translateX(0px); }}
+    .chart-meta {{ fill: {c["muted"]}; font-size: 11px; }}
+    .series-line {{ fill: none; stroke: {c["accent"]}; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }}
+    .pulse {{ fill: {c["accent"]}; animation: pulseDot 2.2s ease-in-out infinite; }}
+    .cursor {{
+      fill: {c["accent"]};
+      animation: blink 1s step-end infinite, typeCursor 7.5s steps(20, end) infinite;
     }}
     @keyframes blink {{
       0%, 100% {{ opacity: 1; }}
       50% {{ opacity: 0; }}
     }}
+    @keyframes pulseDot {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.35; }}
+    }}
+    @keyframes typeCursor {{
+      0% {{ transform: translateX(0px); }}
+      34% {{ transform: translateX(163px); }}
+      82% {{ transform: translateX(163px); }}
+      90% {{ transform: translateX(0px); }}
+      100% {{ transform: translateX(0px); }}
+    }}
   </style>
 
-  <!-- Window Frame -->
-  <rect x="0.5" y="0.5" width="819" height="651" rx="12" class="bg" />
-  <line x1="1" y1="36" x2="819" y2="36" class="bar" />
+  <!-- macOS Terminal Frame -->
+  <rect x="0.5" y="0.5" width="819" height="659" rx="12" class="bg" />
+  <line x1="1" y1="38" x2="819" y2="38" class="bar" />
 
-  <circle cx="22" cy="18" r="5.5" fill="#ff5f56" />
-  <circle cx="42" cy="18" r="5.5" fill="#ffbd2e" />
-  <circle cx="62" cy="18" r="5.5" fill="#27c93f" />
-  <text x="410" y="22" text-anchor="middle" class="mono title">ali@github: ~ — tmux (zsh · grafana-tui)</text>
+  <circle cx="22" cy="19" r="5.5" fill="#ff5f56" />
+  <circle cx="42" cy="19" r="5.5" fill="#ffbd2e" />
+  <circle cx="62" cy="19" r="5.5" fill="#27c93f" />
+  <text x="410" y="23" text-anchor="middle" class="mono title">ali@github: ~ — zsh</text>
 
-  <!-- Top ZSH Pane -->
-  <text x="28" y="66" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">whoami</tspan></text>
-  <text x="28" y="90" class="mono name">Ali Nekoee Rad</text>
-  <text x="28" y="109" class="mono muted">AI &amp; Full-Stack Software Engineer · M.Sc. @ Kharazmi University</text>
+  <!-- Top Pane: Profile -->
+  <text x="28" y="70" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">whoami</tspan></text>
+  <text x="28" y="96" class="mono name">Ali Nekoee Rad</text>
+  <text x="28" y="116" class="mono muted">AI &amp; Full-Stack Software Engineer · M.Sc. @ Kharazmi University</text>
 
-  <text x="28" y="139" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat about.txt</tspan></text>
-  <text x="28" y="160" class="mono text">Building resilient backend infrastructure and agentic AI systems.</text>
-  <text x="28" y="179" class="mono text">From bilingual multimodal RAG pipelines and self-hosted hubs to autonomous robots.</text>
+  <text x="28" y="148" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat about.txt</tspan></text>
+  <text x="28" y="170" class="mono text">Building resilient backend infrastructure and agentic AI systems.</text>
+  <text x="28" y="190" class="mono text">From bilingual multimodal RAG pipelines and self-hosted hubs to autonomous robots.</text>
 
-  <text x="28" y="210" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls langs/</tspan></text>
+  <text x="28" y="222" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls langs/</tspan></text>
 {lang_lines}
 
-  <text x="28" y="263" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls stack/</tspan></text>
-  <text x="28" y="284" class="mono dir">fastapi/</text>
-  <text x="175" y="284" class="mono dir">nextjs/</text>
-  <text x="322" y="284" class="mono dir">qdrant/</text>
-  <text x="469" y="284" class="mono dir">langchain/</text>
-  <text x="616" y="284" class="mono dir">docker/</text>
+  <text x="28" y="276" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">ls stack/</tspan></text>
+  <text x="28" y="298" class="mono dir">fastapi/</text>
+  <text x="175" y="298" class="mono dir">nextjs/</text>
+  <text x="322" y="298" class="mono dir">qdrant/</text>
+  <text x="469" y="298" class="mono dir">langchain/</text>
+  <text x="616" y="298" class="mono dir">docker/</text>
 
-  <text x="28" y="303" class="mono dir">postgresql/</text>
-  <text x="175" y="303" class="mono dir">redis/</text>
-  <text x="322" y="303" class="mono dir">traefik/</text>
-  <text x="469" y="303" class="mono dir">opencv/</text>
-  <text x="616" y="303" class="mono dir">prometheus/</text>
+  <text x="28" y="318" class="mono dir">postgresql/</text>
+  <text x="175" y="318" class="mono dir">redis/</text>
+  <text x="322" y="318" class="mono dir">traefik/</text>
+  <text x="469" y="318" class="mono dir">opencv/</text>
+  <text x="616" y="318" class="mono dir">prometheus/</text>
 
-  <text x="28" y="334" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat .focus</tspan></text>
-  <text x="28" y="355" class="mono text">llm applications · multimodal rag · agentic ai · backend &amp; infra</text>
+  <text x="28" y="350" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan>  <tspan class="cmd">cat .focus</tspan></text>
+  <text x="28" y="372" class="mono text">llm applications · multimodal rag · agentic ai · backend &amp; infra</text>
 
   <!-- tmux Telemetry Divider -->
-  <line x1="24" y1="386" x2="796" y2="386" class="bar" />
-  <rect x="24" y="376" width="236" height="20" class="bg" />
-  <text x="28" y="390" class="mono badge muted">telemetry · prometheus/github</text>
-  <rect x="598" y="376" width="198" height="20" class="bg" />
-  <circle cx="608" cy="386" r="3.5" class="live-dot" />
-  <text x="618" y="390" class="mono badge"><tspan class="green">LIVE</tspan> <tspan class="muted">· synced {synced_date}</tspan></text>
+  <line x1="28" y1="398" x2="792" y2="398" class="divider" />
+  <rect x="40" y="388" width="232" height="20" fill="{c["bg"]}" />
+  <text x="48" y="402" class="mono title">telemetry · prometheus/github</text>
+  <rect x="598" y="388" width="184" height="20" fill="{c["bg"]}" />
+  <circle cx="610" cy="398" r="3.5" class="pulse" />
+  <text x="620" y="402" class="mono title">LIVE · synced {synced_date}</text>
 
-  <!-- Grafana-inspired Time-Series Panel (Left) -->
-  <rect x="24" y="406" width="418" height="184" rx="8" class="card" />
-  <text x="40" y="428" class="mono panel-title">Commit Activity (30d)</text>
-  <text x="426" y="428" text-anchor="end" class="mono axis">max {max_30d}/d · avg {avg_30d:.1f}/d</text>
+  <!-- Grafana-Inspired Telemetry Grid -->
+  <!-- Left Panel: 30d Time-Series -->
+  <rect x="28" y="416" width="412" height="168" rx="8" class="card" />
+  <text x="44" y="438" class="mono kpi-label">COMMIT ACTIVITY (30D)</text>
+  <text x="424" y="438" text-anchor="end" class="mono chart-meta">{escape(series_meta)}</text>
 
-  <line x1="54" y1="448" x2="422" y2="448" class="grid-line" />
-  <line x1="54" y1="501" x2="422" y2="501" class="grid-line" />
-  <line x1="54" y1="554" x2="422" y2="554" class="grid-line" />
+  <line x1="44" y1="456" x2="424" y2="456" class="gridline" />
+  <line x1="44" y1="502" x2="424" y2="502" class="gridline" />
+  <line x1="44" y1="548" x2="424" y2="548" class="gridline" />
 
-  <text x="48" y="452" text-anchor="end" class="mono axis">{max_30d}</text>
-  <text x="48" y="505" text-anchor="end" class="mono axis">{mid_30d}</text>
-  <text x="48" y="558" text-anchor="end" class="mono axis">0</text>
+  <path d="{area_d}" fill="url(#areaGrad)" />
+  <path d="{line_d}" class="series-line" />
+  <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3.5" class="pulse" />
 
-  <path d="{area_path}" fill="url(#areaGrad-{theme_name})" />
-  <path d="{line_path}" class="chart-line" />
-  <circle cx="{last_x}" cy="{last_y}" r="3.5" fill="{c["accent"]}" />
+  <text x="44" y="571" class="mono chart-meta">30d ago</text>
+  <text x="234" y="571" text-anchor="middle" class="mono chart-meta">latest: {latest_repo}</text>
+  <text x="424" y="571" text-anchor="end" class="mono chart-meta">today</text>
 
-  <text x="54" y="576" class="mono axis">30d ago</text>
-  <text x="238" y="576" text-anchor="middle" class="mono axis">15d ago</text>
-  <text x="422" y="576" text-anchor="end" class="mono axis">today</text>
+  <!-- Right 2x2 Stat Panels -->
+  <!-- Card 1: Commits (1Y) -->
+  <rect x="454" y="416" width="163" height="78" rx="8" class="card" />
+  <text x="468" y="436" class="mono kpi-label">COMMITS (1Y)</text>
+  <text x="468" y="465" class="mono kpi-val">{escape(commits_val)}</text>
+  <text x="468" y="483" class="mono kpi-sub">{escape(commits_sub)}</text>
 
-  <!-- Grafana-inspired 2x2 Stat Panels (Right) -->
-  <!-- Card 1: Commits -->
-  <rect x="454" y="406" width="165" height="86" rx="8" class="card" />
-  <text x="468" y="426" class="mono kpi-label">COMMITS (1Y)</text>
-  <text x="468" y="456" class="mono cmd kpi-val">{escape(commits_val)}</text>
-  <text x="468" y="478" class="mono kpi-sub">{escape(commits_sub)}</text>
+  <!-- Card 2: Coding Streak -->
+  <rect x="629" y="416" width="163" height="78" rx="8" class="card" />
+  <text x="643" y="436" class="mono kpi-label">CODING STREAK</text>
+  <text x="643" y="465" class="mono kpi-val" style="fill: {c["accent"]};">{escape(streak_val)}</text>
+  <text x="643" y="483" class="mono kpi-sub">{escape(streak_sub)}</text>
 
-  <!-- Card 2: Streak -->
-  <rect x="631" y="406" width="165" height="86" rx="8" class="card" />
-  <text x="645" y="426" class="mono kpi-label">CODING STREAK</text>
-  <text x="645" y="456" class="mono green kpi-val">{escape(streak_val)}</text>
-  <text x="645" y="478" class="mono kpi-sub">{escape(streak_sub)}</text>
+  <!-- Card 3: Peak Window (IRST) -->
+  <rect x="454" y="506" width="163" height="78" rx="8" class="card" />
+  <text x="468" y="526" class="mono kpi-label">PEAK (IRST)</text>
+  <text x="468" y="553" class="mono kpi-val-sm">{peak_window}</text>
+  <text x="468" y="573" class="mono kpi-sub">{peak_sub}</text>
 
-  <!-- Card 3: Peak Coding Window -->
-  <rect x="454" y="504" width="165" height="86" rx="8" class="card" />
-  <text x="468" y="524" class="mono kpi-label">PEAK (IRST)</text>
-  <text x="468" y="553" class="mono dir kpi-val-sm">{peak_window}</text>
-  <text x="468" y="576" class="mono kpi-sub">{peak_label}</text>
-
-  <!-- Card 4: Live Hub Status -->
-  <rect x="631" y="504" width="165" height="86" rx="8" class="card" />
-  <text x="645" y="524" class="mono kpi-label">HUB · ALINR2002.IR</text>
-  <text x="645" y="553" class="mono {hub_color_class} kpi-val-sm">● {hub_status}</text>
-  <text x="645" y="576" class="mono kpi-sub">{hub_sub}</text>
+  <!-- Card 4: Hub Health -->
+  <rect x="629" y="506" width="163" height="78" rx="8" class="card" />
+  <text x="643" y="526" class="mono kpi-label">HUB · ALINR2002.IR</text>
+  <circle cx="649" cy="547" r="4" fill="{hub_color}" />
+  <text x="660" y="553" class="mono kpi-val-sm" style="fill: {hub_color};">{hub_val}</text>
+  <text x="643" y="573" class="mono kpi-sub">{escape(hub_sub)}</text>
 
   <!-- Bottom Typing Prompt -->
   <text x="28" y="624" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan></text>
-  <g clip-path="url(#typeClip-{theme_name})">
-    <text x="76" y="624" class="mono cmd">ssh ali@alinr2002.ir</text>
-  </g>
-  <rect x="76" y="611" width="8" height="16" class="type-cursor" />
+  <text x="68" y="624" class="mono cmd" textLength="163" lengthAdjust="spacing" clip-path="url(#typeClip)">ssh ali@alinr2002.ir</text>
+  <rect x="69" y="611" width="8" height="16" class="cursor" />
 </svg>
 """
 
