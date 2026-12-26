@@ -35,7 +35,7 @@ jobs:
       - name: Generate terminal SVGs
         env:
           GITHUB_USERNAME: ${{ github.repository_owner }}
-          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_terminal.py
 
       - name: Commit and push updated SVGs
