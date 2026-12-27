@@ -145,7 +145,7 @@
   <text x="643" y="526" class="mono kpi-label">HUB · ALINR2002.IR</text>
   <circle cx="649" cy="547" r="4" fill="#3fb950" />
   <text x="660" y="553" class="mono kpi-val-sm" style="fill: #3fb950;">200 OK</text>
-  <text x="643" y="573" class="mono kpi-sub">latency 1134ms</text>
+  <text x="643" y="573" class="mono kpi-sub">latency 1079ms</text>
 
   <!-- Bottom Typing Prompt -->
   <text x="28" y="624" class="mono"><tspan class="arrow">➜</tspan>  <tspan class="tilde">~</tspan></text>
